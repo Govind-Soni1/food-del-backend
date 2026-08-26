@@ -5,7 +5,7 @@ import fs from 'fs'
 // add food item
 
 const addFood = async (req,res) => {
-    
+    try {
     let image_filename = `${req.file.filename}`;
 
     const food = new foodModel({
@@ -15,7 +15,7 @@ const addFood = async (req,res) => {
         category:req.body.category,
         image:image_filename
     })
-    try {
+    
         await food.save();
         res.json({success:true,message:"Food Added"})
     } catch (error) {
